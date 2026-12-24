@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Asickuzzaman | Flutter Mobile App Developer</title>
+
+  <!-- Browser Tab Icon (Deep Forest Green + Warm Gold) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312372A' stroke='%23C5A059' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E8C97E' font-family='Arial, sans-serif' font-size='26' font-weight='bold'%3EMA%3C/text%3E%3C/svg%3E" />
+
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --forest: #12372A;         /* Deep Forest Green */
+      --forest-light: #1E4D3B;
+      --indigo: #4338CA;         /* Royal Indigo */
+      --indigo-hover: #3730A3;
+      --gold: #C5A059;           /* Warm Gold */
+      --gold-soft: #FAF3E0;
+      --bg: #F4F5F2;             /* Soft Neutral Off-White */
+      --card: #FFFFFF;
+      --surface: #F8FAFC;
+      --text: #1E293B;
+      --heading: #0F1F1A;
+      --muted: #64748B;
+      --border: #E2E6E1;
+      --radius: 12px;
+      --shadow: 0 2px 6px rgba(18, 55, 42, 0.06);
+    }
+
+    body.dark-mode {
+      --bg: #0B1612;
+      --card: #12211C;
+      --surface: #182C25;
+      --text: #E2E8F0;
+      --heading: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #233B32;
+      --gold-soft: rgba(197, 160, 89, 0.14);
+      --indigo: #6366F1;
+      --indigo-hover: #4F46E5;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    /* ===== Sticky Navbar ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--heading);
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--forest);
+      border: 1.5px solid var(--gold);
+      color: #F3D999;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a i { font-size: 1.08rem; }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--indigo);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold);
+      transform: scale(1.06);
+    }
+
+    /* ===== Main 2-Column Layout ===== */
+    .container {
+      max-width: 1140px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .card-body { padding: 22px 24px; }
+
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ===== Hero / Profile Card ===== */
+    .cover-banner {
+      height: 185px;
+      background: linear-gradient(125deg, #0D291F 0%, #12372A 48%, #28276B 82%, #4338CA 100%);
+      position: relative;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .cover-tag {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      background: rgba(18, 55, 42, 0.78);
+      border: 1px solid var(--gold);
+      color: #F3D999;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .profile-header {
+      padding: 0 24px 24px;
+      position: relative;
+    }
+
+    .avatar-wrapper {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: var(--forest);
+      color: #F3D999;
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-top: -72px;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(18, 55, 42, 0.25);
+      overflow: hidden;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: #9A742B;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 12px;
+    }
+
+    body.dark-mode .open-badge { color: #E8C97E; }
+
+    .profile-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verified-icon { color: var(--gold); font-size: 1.15rem; }
+
+    .profile-headline {
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .profile-meta {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .profile-meta i { color: var(--gold); margin-right: 4px; }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--indigo-hover); }
+
+    .btn-forest {
+      background: var(--forest);
+      color: #F3D999;
+      border-color: var(--gold);
+    }
+
+    .btn-forest:hover { background: var(--forest-light); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--indigo);
+      border-color: var(--indigo);
+    }
+
+    .btn-outline:hover { background: rgba(67, 56, 202, 0.08); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); }
+
+    /* ===== Daily Post Composer ===== */
+    .composer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .composer-box textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .composer-box textarea:focus { border-color: var(--indigo); }
+
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .composer-footer select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    /* ===== Posts Feed ===== */
+    .post-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--card);
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .post-author-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid var(--gold);
+      color: #F3D999;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .post-author-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--heading);
+    }
+
+    .post-meta {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .post-category {
+      background: var(--gold-soft);
+      color: #9A742B;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    body.dark-mode .post-category { color: #E8C97E; }
+
+    .delete-post-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .delete-post-btn:hover { color: #EF4444; }
+
+    .post-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .react-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .react-btn:hover,
+    .react-btn.active {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: rgba(67, 56, 202, 0.08);
+    }
+
+    /* ===== Comments Drawer ===== */
+    .comments-section {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .comments-section.open { display: block; }
+
+    .comment-item {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: var(--heading);
+      margin-right: 6px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comment-form input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    .comment-form input[name="cname"] { width: 135px; }
+    .comment-form input[name="ctext"] { flex: 1; min-width: 160px; }
+
+    /* ===== Projects & Filter ===== */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--forest);
+      color: #F3D999;
+      border-color: var(--gold);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .project-card h3 {
+      font-size: 1rem;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .project-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      background: rgba(67, 56, 202, 0.1);
+      color: var(--indigo);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .project-links a {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--indigo);
+      text-decoration: none;
+    }
+
+    .project-links a:hover { text-decoration: underline; }
+
+    /* ===== Timeline ===== */
+    .timeline-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .timeline-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--forest);
+      border: 1px solid var(--gold);
+      color: #F3D999;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .timeline-content h3 { font-size: 0.98rem; color: var(--heading); }
+    .timeline-org { font-size: 0.87rem; font-weight: 600; color: var(--text); }
+    .timeline-date { font-size: 0.79rem; color: var(--muted); margin-bottom: 5px; }
+    .timeline-desc { font-size: 0.87rem; color: var(--muted); }
+
+    /* ===== Skills ===== */
+    .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .skill-pill:hover { border-color: var(--gold); }
+
+    /* ===== Sidebar ===== */
+    .sidebar-card { padding: 18px 20px; }
+    .sidebar-card h3 { font-size: 1rem; color: var(--heading); margin-bottom: 12px; }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .info-row i { color: var(--gold); width: 18px; text-align: center; }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--indigo); }
+
+    /* ===== Footer (Deep Forest Green + Warm Gold) ===== */
+    .site-footer {
+      background: #0D291F;
+      color: #CBD5E1;
+      border-top: 3px solid var(--gold);
+      padding: 38px 16px 24px;
+      margin-top: 30px;
+    }
+
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+    }
+
+    .footer-brand h4 { color: #F3D999; font-size: 1.15rem; margin-bottom: 8px; }
+    .footer-brand p { font-size: 0.86rem; color: #A3B8B0; max-width: 390px; }
+    .footer-col h5 { color: #FFFFFF; font-size: 0.92rem; margin-bottom: 10px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 7px; }
+    .footer-col ul a { color: #A3B8B0; text-decoration: none; font-size: 0.85rem; }
+    .footer-col ul a:hover { color: #F3D999; }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #7D998E;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ===== Toast ===== */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--forest);
+      border: 1px solid var(--gold);
+      color: #F3D999;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 200;
+    }
+
+    #toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .footer-container { grid-template-columns: 1fr; }
+      .nav-links span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-badge">MA</div>
+        <span>Asickuzzaman</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#top" class="active"><i class="fa-solid fa-house"></i><span>Profile</span></a></li>
+          <li><a href="#activity"><i class="fa-solid fa-pen-to-square"></i><span>Feed</span></a></li>
+          <li><a href="#projects"><i class="fa-solid fa-mobile-screen-button"></i><span>Projects</span></a></li>
+          <li><a href="#experience"><i class="fa-solid fa-briefcase"></i><span>Experience</span></a></li>
+          <li><a href="#contact"><i class="fa-solid fa-envelope"></i><span>Hire Me</span></a></li>
+        </ul>
+        <button class="theme-btn" id="themeToggle" title="Toggle Dark/Light Mode" onclick="toggleTheme()">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container" id="top">
+
+    <!-- Left Main Column -->
+    <div class="main-col">
+
+      <!-- Profile Hero Card -->
+      <section class="card">
+        <div class="cover-banner">
+          <div class="cover-tag"><i class="fa-solid fa-code"></i> Flutter &amp; Cross-Platform Dev</div>
+        </div>
+        <div class="profile-header">
+          <div class="avatar-wrapper">
+            <!-- নিজের ছবি দিতে চাইলে <span> মুছে <img src="photo.jpg" alt="Md. Asickuzzaman"> দিন -->
+            <span>MA</span>
+          </div>
+
+          <div class="open-badge">
+            <i class="fa-solid fa-star"></i> Open to Work — Junior Flutter Developer
+          </div>
+
+          <h1 class="profile-name">
+            Md. Asickuzzaman
+            <i class="fa-solid fa-circle-check verified-icon" title="Verified Portfolio"></i>
+          </h1>
+
+          <p class="profile-headline">
+            Flutter Mobile App Developer | Final-Year CSE Student at AIUB | IT Support &amp; Cybersecurity Enthusiast
+          </p>
+
+          <div class="profile-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Dhaka, Bangladesh</span>
+            <span><i class="fa-solid fa-building-columns"></i> AIUB (B.Sc. in CSE)</span>
+            <span><i class="fa-solid fa-award"></i> IEEE Member</span>
+          </div>
+
+          <div class="profile-actions">
+            <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Hire / Contact Me</a>
+            <a href="cv.pdf" download class="btn btn-forest"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
+            <a href="https://github.com/asickuzzamanmd" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+            <button class="btn btn-ghost" onclick="copyProfileLink()"><i class="fa-solid fa-link"></i> Share</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LinkedIn-Style Daily Post Feed -->
+      <section class="card" id="activity">
+        <div class="card-body">
+          <h2 class="section-title">
+            <span><i class="fa-solid fa-bullhorn" style="color: var(--gold); margin-right: 6px;"></i> Daily Updates &amp; Feed</span>
+          </h2>
+
+          <!-- Post Composer -->
+          <div class="composer-box">
+            <textarea id="newPostText" rows="3" placeholder="Share a daily Flutter update, new project milestone, or coding insight..."></textarea>
+            <div class="composer-footer">
+              <select id="newPostCategory">
+                <option value="Flutter Dev">Flutter Dev</option>
+                <option value="Project Update">Project Update</option>
+                <option value="Daily Learning">Daily Learning</option>
+                <option value="Research & IEEE">Research &amp; IEEE</option>
+              </select>
+              <button class="btn btn-primary" onclick="createPost()" style="padding: 7px 16px;">
+                <i class="fa-solid fa-plus"></i> Publish Post
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Posts Container -->
+          <div id="postsContainer"></div>
+        </div>
+      </section>
+
+      <!-- Featured Projects with Filter -->
+      <section class="card" id="projects">
+        <div class="card-body">
+          <h2 class="section-title">
+            <span>Featured Projects</span>
+            <div class="filter-pills">
+              <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+              <button class="filter-btn" onclick="filterProjects('firebase', this)">Firebase</button>
+              <button class="filter-btn" onclick="filterProjects('api', this)">API &amp; Maps</button>
+            </div>
+          </h2>
+
+          <div class="projects-grid" id="projectsGrid">
+            <div class="project-card" data-category="local">
+              <div>
+                <h3>Calorie Tracking App</h3>
+                <p>Mobile health utility built with Flutter to log daily meals, monitor calorie intake, and track nutrition goals.</p>
+                <div class="tech-tags">
+                  <span class="tag">Flutter</span>
+                  <span class="tag">Dart</span>
+                  <span class="tag">Local Storage</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/asickuzzamanmd/calorie-tracking-app" target="_blank"><i class="fa-brands fa-github"></i> Source Code →</a>
+              </div>
+            </div>
+
+            <div class="project-card" data-category="firebase">
+              <div>
+                <h3>Firebase Task Manager</h3>
+                <p>Real-time task management application with Firebase authentication, cloud sync, and status tracking.</p>
+                <div class="tech-tags">
+                  <span class="tag">Flutter</span>
+                  <span class="tag">Firebase</span>
+                  <span class="tag">Firestore</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/asickuzzamanmd/firebase_task_manager" target="_blank"><i class="fa-brands fa-github"></i> Source Code →</a>
+              </div>
+            </div>
+
+            <div class="project-card" data-category="api">
+              <div>
+                <h3>CraftyBay E-Commerce App</h3>
+                <p>Full-featured mobile shopping application with product catalog, cart management, and REST API integration.</p>
+                <div class="tech-tags">
+                  <span class="tag">Flutter</span>
+                  <span class="tag">REST API</span>
+                  <span class="tag">State Management</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/asickuzzamanmd/craftybay" target="_blank"><i class="fa-brands fa-github"></i> Source Code →</a>
+              </div>
+            </div>
+
+            <div class="project-card" data-category="api">
+              <div>
+                <h3>Location Tracking App</h3>
+                <p>Live GPS location tracking app integrating Google Maps API and Geolocator for real-time coordinate updates.</p>
+                <div class="tech-tags">
+                  <span class="tag">Flutter</span>
+                  <span class="tag">Google Maps</span>
+                  <span class="tag">Geolocator</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/asickuzzamanmd" target="_blank"><i class="fa-brands fa-github"></i> GitHub Profile →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="card" id="experience">
+        <div class="card-body">
+          <h2 class="section-title">Experience</h2>
+          <div class="timeline-item">
+            <div class="timeline-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <div class="timeline-content">
+              <h3>IT Support Intern</h3>
+              <div class="timeline-org">TechBee Solutions Ltd. (Edison Group)</div>
+              <div class="timeline-date">Oct 2026 – Dec 2026 • Dhaka, Bangladesh</div>
+              <p class="timeline-desc">
+                Managed OS &amp; hardware deployments, LAN/Wi-Fi troubleshooting, Windows Server maintenance, asset inventory, and remote technical support across enterprise teams.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section class="card" id="education">
+        <div class="card-body">
+          <h2 class="section-title">Education &amp; Certifications</h2>
+          <div class="timeline-item">
+            <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="timeline-content">
+              <h3>B.Sc. in Computer Science &amp; Engineering (CSE)</h3>
+              <div class="timeline-org">American International University-Bangladesh (AIUB)</div>
+              <div class="timeline-date">Final Year Student • Dhaka, Bangladesh</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <div class="timeline-content">
+              <h3>Flutter Mobile Application Development</h3>
+              <div class="timeline-org">Ostad</div>
+              <div class="timeline-date">Completed • Dart, Flutter, Firebase, REST API, Provider</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="timeline-content">
+              <h3>Certified Ethical Hacker (CEH v13) Training</h3>
+              <div class="timeline-org">Learnup</div>
+              <div class="timeline-date">Completed • Network Security &amp; Ethical Hacking</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="card" id="skills">
+        <div class="card-body">
+          <h2 class="section-title">Technical Skills</h2>
+          <div class="skills-list">
+            <span class="skill-pill">Flutter</span>
+            <span class="skill-pill">Dart</span>
+            <span class="skill-pill">Firebase</span>
+            <span class="skill-pill">REST API</span>
+            <span class="skill-pill">Provider</span>
+            <span class="skill-pill">Google Maps API</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">HTML / CSS / JS</span>
+            <span class="skill-pill">PHP &amp; MySQL</span>
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">IT Support &amp; Networking</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar-col">
+      <div class="card sidebar-card">
+        <h3>Recruiter Quick Info</h3>
+        <div class="info-row"><i class="fa-solid fa-bolt"></i><span><strong>Availability:</strong> Immediate</span></div>
+        <div class="info-row"><i class="fa-solid fa-briefcase"></i><span><strong>Target Role:</strong> Junior Flutter Dev</span></div>
+        <div class="info-row"><i class="fa-solid fa-location-dot"></i><span><strong>Location:</strong> Dhaka / Remote</span></div>
+        <div class="info-row"><i class="fa-solid fa-envelope"></i><span>asickuzzaman.md@gmail.com</span></div>
+        <div class="info-row"><i class="fa-brands fa-github"></i><a href="https://github.com/asickuzzamanmd" target="_blank" style="color: var(--indigo); text-decoration: none; font-weight: 600;">github.com/asickuzzamanmd</a></div>
+      </div>
+
+      <div class="card sidebar-card">
+        <h3>Highlights &amp; Badges</h3>
+        <div class="info-row"><i class="fa-solid fa-medal"></i><span>IEEE Member</span></div>
+        <div class="info-row"><i class="fa-solid fa-file-lines"></i><span>IEEE OMLET 2026 Accepted Paper</span></div>
+        <div class="info-row"><i class="fa-solid fa-code"></i><span>Codeforces C++ Problem Solver</span></div>
+      </div>
+
+      <div class="card sidebar-card" id="contact">
+        <h3>Send a Quick Message</h3>
+        <form class="contact-form" onsubmit="handleContact(event)">
+          <input type="text" id="senderName" placeholder="Recruiter / Your Name" required />
+          <input type="email" id="senderEmail" placeholder="Work Email" required />
+          <textarea id="senderMsg" rows="3" placeholder="Job opportunity or message..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Separate Professional Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h4>Md. Asickuzzaman</h4>
+        <p>Independent professional profile &amp; portfolio built for recruiters, engineering teams, and collaborators.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Sections</h5>
+        <ul>
+          <li><a href="#activity">Daily Feed</a></li>
+          <li><a href="#projects">Flutter Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="https://github.com/asickuzzamanmd" target="_blank">GitHub</a></li>
+          <li><a href="mailto:asickuzzaman.md@gmail.com">Email Me</a></li>
+          <li><a href="#top">Back to Top ↑</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Md. Asickuzzaman. All rights reserved.</span>
+      <span>Deep Forest Green • Warm Gold • Royal Indigo</span>
+    </div>
+  </footer>
+
+  <div id="toast">Done!</div>
+
+  <script>
+    // ===== Default Posts =====
+    const defaultPosts = [
+      {
+        id: 1,
+        date: "Today • Mobile App Dev",
+        category: "Flutter Dev",
+        text: "Completed my comprehensive Flutter Mobile App Development course from Ostad! Built real-world apps including a Firebase Task Manager, CraftyBay E-Commerce, and Calorie Tracker. Actively seeking a Junior Flutter Developer role.",
+        reactions: { like: 14, celebrate: 6, insightful: 4 },
+        userReacted: { like: false, celebrate: false, insightful: false },
+        comments: [
+          { author: "Tech Recruiter", text: "Impressive project lineup! Checked out CraftyBay on GitHub." }
+        ]
+      },
+      {
+        id: 2,
+        date: "Research Milestone",
+        category: "Research & IEEE",
+        text: "Excited to share that our co-authored paper on Hybrid Predictive Framework for Active Power Dispatch and Harmonic Monitoring in the Bangladesh Power System was accepted at IEEE OMLET 2026!",
+        reactions: { like: 21, celebrate: 11, insightful: 5 },
+        userReacted: { like: false, celebrate: false, insightful: false },
+        comments: []
+      }
+    ];
+
+    let posts = JSON.parse(localStorage.getItem("ma_portfolio_posts")) || defaultPosts;
+
+    function savePosts() {
+      localStorage.setItem("ma_portfolio_posts", JSON.stringify(posts));
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderPosts() {
+      const container = document.getElementById("postsContainer");
+      container.innerHTML = posts.map(post => `
+        <article class="post-item" id="post-${post.id}">
+          <div class="post-header">
+            <div class="post-author-info">
+              <div class="mini-avatar">MA</div>
+              <div>
+                <div class="post-author-name">
+                  Md. Asickuzzaman
+                  <span class="post-category">${escapeHTML(post.category)}</span>
+                </div>
+                <div class="post-meta">${escapeHTML(post.date)}</div>
+              </div>
+            </div>
+            <button class="delete-post-btn" title="Delete post" onclick="deletePost(${post.id})">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+
+          <p class="post-text">${escapeHTML(post.text)}</p>
+
+          <div class="post-actions">
+            <button class="react-btn ${post.userReacted.like ? 'active' : ''}" onclick="toggleReaction(${post.id}, 'like')">
+              <i class="fa-solid fa-thumbs-up"></i> Like (${post.reactions.like})
+            </button>
+            <button class="react-btn ${post.userReacted.celebrate ? 'active' : ''}" onclick="toggleReaction(${post.id}, 'celebrate')">
+              <i class="fa-solid fa-hands-clapping"></i> Celebrate (${post.reactions.celebrate})
+            </button>
+            <button class="react-btn ${post.userReacted.insightful ? 'active' : ''}" onclick="toggleReaction(${post.id}, 'insightful')">
+              <i class="fa-solid fa-lightbulb"></i> Insightful (${post.reactions.insightful})
+            </button>
+            <button class="react-btn" onclick="toggleComments(${post.id})">
+              <i class="fa-solid fa-comment"></i> Comment (${post.comments.length})
+            </button>
+            <button class="react-btn" onclick="sharePost(${post.id})">
+              <i class="fa-solid fa-share"></i> Share
+            </button>
+          </div>
+
+          <div class="comments-section" id="comments-${post.id}">
+            ${post.comments.map(c => `
+              <div class="comment-item">
+                <span class="comment-author">${escapeHTML(c.author)}:</span>
+                <span>${escapeHTML(c.text)}</span>
+              </div>
+            `).join("")}
+            <form class="comment-form" onsubmit="addComment(event, ${post.id})">
+              <input type="text" name="cname" placeholder="Your Name" required />
+              <input type="text" name="ctext" placeholder="Write a comment..." required />
+              <button type="submit" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.8rem;">Post</button>
+            </form>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function createPost() {
+      const textEl = document.getElementById("newPostText");
+      const catEl = document.getElementById("newPostCategory");
+      const text = textEl.value.trim();
+      if (!text) return showToast("Please write something before publishing!");
+
+      const now = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      posts.unshift({
+        id: Date.now(),
+        date: now + " • Just now",
+        category: catEl.value,
+        text: text,
+        reactions: { like: 0, celebrate: 0, insightful: 0 },
+        userReacted: { like: false, celebrate: false, insightful: false },
+        comments: []
+      });
+
+      savePosts();
+      renderPosts();
+      textEl.value = "";
+      showToast("Daily update published!");
+    }
+
+    function deletePost(id) {
+      posts = posts.filter(p => p.id !== id);
+      savePosts();
+      renderPosts();
+      showToast("Post removed.");
+    }
+
+    function toggleReaction(id, type) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      post.userReacted[type] = !post.userReacted[type];
+      post.reactions[type] += post.userReacted[type] ? 1 : -1;
+      savePosts();
+      renderPosts();
+    }
+
+    function toggleComments(id) {
+      const box = document.getElementById(`comments-${id}`);
+      if (box) box.classList.toggle("open");
+    }
+
+    function addComment(e, id) {
+      e.preventDefault();
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      const author = e.target.cname.value.trim();
+      const text = e.target.ctext.value.trim();
+      if (!author || !text) return;
+
+      post.comments.push({ author, text });
+      savePosts();
+      renderPosts();
+      document.getElementById(`comments-${id}`).classList.add("open");
+      showToast("Comment added!");
+    }
+
+    function sharePost(id) {
+      const url = `${window.location.origin}${window.location.pathname}#post-${id}`;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast("Post link copied to clipboard!");
+      }).catch(() => showToast("Copy the link from your browser."));
+    }
+
+    // ===== Project Filter =====
+    function filterProjects(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".project-card").forEach(card => {
+        if (category === "all" || card.dataset.category === category) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    // ===== Dark / Light Mode =====
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("ma_theme", isDark ? "dark" : "light");
+      document.getElementById("themeToggle").innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+    }
+
+    if (localStorage.getItem("ma_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      document.getElementById("themeToggle").innerHTML = '<i class="fa-solid fa-sun"></i>';
+    }
+
+    // ===== Utilities =====
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function copyProfileLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast("Profile link copied!");
+      }).catch(() => showToast("Copy the URL from the address bar."));
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value;
+      showToast(`Thanks ${name}! Message prepared.`);
+      e.target.reset();
+    }
+
+    renderPosts();
+  </script>
+</body>
+</html>
